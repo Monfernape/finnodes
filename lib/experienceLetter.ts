@@ -1,6 +1,6 @@
-import { ExperienceLetter } from "@/entities";
+import type { ExperienceLetter } from "@/entities";
 import {
-  Technology,
+  type Technology,
   TechnologyCategory,
   resolveTechnologies,
 } from "@/lib/technologies";
@@ -252,6 +252,35 @@ export const buildExperienceLetterContent = (
   // Past employees are written about in the past tense throughout, so a letter
   // for someone who has left never reads as though they are still on the team.
   const isFormer = letter.served_until !== null;
+
+  if (/\b(sales|business develop(?:er|ment))\b/i.test(role)) {
+    return {
+      title: "EXPERIENCE CERTIFICATE",
+      addressee: "To Whom It May Concern",
+      opening,
+      assignment: `During his tenure, ${shortName} ${
+        isFormer ? "supported" : "has supported"
+      } DevNodes' sales and business development activities, including identifying prospective clients, communicating our services, and following up on business opportunities.`,
+      responsibilitiesLead: isFormer
+        ? "His primary responsibilities included:"
+        : "His primary responsibilities include:",
+      responsibilities: [
+        "Researching prospective clients and identifying relevant business opportunities for our software development services.",
+        "Reaching out to prospects, introducing our services, and qualifying leads based on their requirements.",
+        "Preparing business proposals and coordinating with the team to address prospective clients' requirements.",
+        "Following up on enquiries and proposals, maintaining lead records, and tracking sales opportunities.",
+        "Coordinating client meetings and communicating requirements to the delivery team to support a smooth handover.",
+      ],
+      closing: [
+        `Throughout his employment, ${shortName} ${
+          isFormer ? "demonstrated" : "has demonstrated"
+        } communication, relationship-building, and organizational skills in supporting our business development efforts.`,
+        "We appreciate his contributions and wish him continued success in his professional career.",
+      ],
+      signOffName: options.signOffName,
+      signOffTitle: options.signOffTitle,
+    };
+  }
 
   const assignment = letter.mentions_client
     ? `During his tenure, ${shortName} ${
