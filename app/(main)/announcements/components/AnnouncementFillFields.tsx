@@ -7,6 +7,7 @@ import { AnnouncementVenue } from "@/entities";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
+  AnnouncementDateSource,
   AnnouncementFill,
   AnnouncementOccurrence,
   AnnouncementToken,
@@ -184,7 +185,10 @@ export const AnnouncementFillFields = ({
         </div>
       )}
 
-      {usesEndDate && (
+      {/* Only dates read from the calendar or a fixed date are stretched
+          through the weekend. Dates picked by hand, like a winter break of
+          28 December – 1 January, go out exactly as picked. */}
+      {usesEndDate && occurrence.source !== AnnouncementDateSource.None && (
         <p className="text-xs text-muted-foreground">
           An adjoining weekend is folded into the break automatically, so the
           message reads as one continuous stretch.
