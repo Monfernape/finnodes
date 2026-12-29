@@ -26,7 +26,7 @@ export const LetterFooter = ({
   signatureLabel,
   spaceForSignature = false,
 }: LetterFooterProps) => (
-  <div className="mt-12 flex items-end justify-between gap-8 text-sm">
+  <div className="mt-12 flex flex-wrap items-end justify-between gap-4 text-sm sm:gap-8 print:flex-nowrap">
     <div className="space-y-1">
       {spaceForSignature && <div className="mb-4 h-12" />}
       <p className="font-semibold">{name}</p>
@@ -35,7 +35,7 @@ export const LetterFooter = ({
       <p className="text-blue-700 underline">DevNodes.co</p>
     </div>
     {signatureLabel && (
-      <p className="whitespace-nowrap pb-6">{signatureLabel}</p>
+      <p className="break-words pb-6 sm:whitespace-nowrap">{signatureLabel}</p>
     )}
   </div>
 );

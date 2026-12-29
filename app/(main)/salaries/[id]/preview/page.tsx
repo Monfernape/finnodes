@@ -4,6 +4,8 @@ import Link from "next/link";
 import { createClient } from "@/utils/supabase/server";
 import { DatabaseTable } from "@/utils/supabase/db";
 import { SalarySheet, SalarySheetItem } from "@/entities";
+import { MobilePaySummary } from "@/components/documents/MobilePaySummary";
+import { getSalarySheetTitle, getSalarySheetTotals } from "@/lib/salary";
 import { SalarySheetPreview } from "../../components/SalarySheetPreview";
 import { PrintButton } from "../../components/PrintButton";
 import { Button } from "@/components/ui/button";
@@ -35,6 +37,8 @@ const SalarySheetPreviewPage = async ({
     return null;
   }
 
+  const { gross, net } = getSalarySheetTotals(items ?? []);
+
   return (
     <div className="space-y-4">
       <div className="print-hidden flex flex-wrap justify-end gap-2">
@@ -43,6 +47,12 @@ const SalarySheetPreviewPage = async ({
         </Button>
         <PrintButton sheet={sheet} items={items || []} />
       </div>
+      <MobilePaySummary
+        title={getSalarySheetTitle(sheet)}
+        gross={gross}
+        net={net}
+        deductions={gross - net}
+      />
       <SalarySheetPreview sheet={sheet} items={items || []} />
     </div>
   );

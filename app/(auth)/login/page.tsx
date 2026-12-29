@@ -38,18 +38,19 @@ const LoginPage = async ({
 
   return (
     <div className="relative flex w-full flex-1 items-center justify-center overflow-hidden bg-white px-4 py-12 sm:py-16">
-      <div className="relative z-10 flex w-full max-w-xl flex-col items-center gap-6 text-center text-slate-900">
+      <div className="relative z-10 flex w-full max-w-sm flex-col gap-6">
         <Image
           src="/icons/apple-touch-icon.png"
           alt="DevNodes"
-          width={120}
-          height={120}
+          width={100}
+          height={100}
+          className="-my-6 -ml-[25px]"
           priority
         />
         <div className="space-y-2">
-          <h1 className="text-4xl font-bold leading-tight">Welcome to DevNodes</h1>
+          <h1 className="text-[clamp(1.4375rem,6.9vw,1.875rem)] font-semibold leading-tight tracking-tight">Sign in to DevNodes</h1>
           <p className="text-sm leading-6 text-gray-500">
-            Sign in with the email connected to your DevNodes access.
+            We’ll email you a one-time code.
           </p>
         </div>
         <div className="w-full max-w-sm">

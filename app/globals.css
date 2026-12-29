@@ -8,53 +8,40 @@
     --motion-ui: 200ms;
     --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
     --background: 0 0% 100%;
-    --foreground: 20 14.3% 4.1%;
+    --canvas: 0 0% 97%;
+    --foreground: 240 4% 10.2%;
+    --card: var(--background);
+    --card-foreground: var(--foreground);
+    --popover: var(--background);
+    --popover-foreground: var(--foreground);
 
-    --card: 0 0% 100%;
-    --card-foreground: 20 14.3% 4.1%;
- 
-    --popover: 0 0% 100%;
-    --popover-foreground: 20 14.3% 4.1%;
- 
-    --primary: 24 9.8% 10%;
-    --primary-foreground: 60 9.1% 97.8%;
- 
-    --secondary: 60 4.8% 95.9%;
-    --secondary-foreground: 24 9.8% 10%;
- 
-    --muted: 60 4.8% 95.9%;
-    --muted-foreground: 25 5.3% 44.7%;
- 
-    --accent: 60 4.8% 95.9%;
-    --accent-foreground: 24 9.8% 10%;
- 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 60 9.1% 97.8%;
+    --primary: 240 3% 13.7%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 93.3%;
+    --secondary-foreground: var(--foreground);
+    --muted: 240 5% 95.7%;
+    --muted-foreground: 240 2% 33.7%;
+    --accent: var(--secondary);
+    --accent-foreground: var(--foreground);
+    --destructive: 0 74% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 3.5% 89%;
+    --input: var(--border);
+    --ring: var(--foreground);
+    --radius: 0.5625rem;
 
-    --border: 20 5.9% 90%;
-    --input: 20 5.9% 90%;
-    --ring: 20 14.3% 4.1%;
- 
-    --radius: 0.5rem;
- 
-    --sidebar-background: 0 0% 98%;
- 
-    --sidebar-foreground: 240 5.3% 26.1%;
- 
-    --sidebar-primary: 240 5.9% 10%;
- 
-    --sidebar-primary-foreground: 0 0% 98%;
- 
-    --sidebar-accent: 240 4.8% 95.9%;
- 
-    --sidebar-accent-foreground: 240 5.9% 10%;
- 
-    --sidebar-border: 220 13% 91%;
- 
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 240 3% 13%;
+    --sidebar-foreground: 240 2% 84.3%;
+    --sidebar-primary: var(--primary-foreground);
+    --sidebar-primary-foreground: var(--foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: 240 3% 23%;
+    --sidebar-ring: 0 0% 100%;
   }
- 
+
   .dark {
+    --canvas: 240 4% 8%;
     --background: 20 14.3% 4.1%;
     --foreground: 60 9.1% 97.8%;
  
@@ -117,8 +104,10 @@
     transition-timing-function: var(--ease-out-ui);
   }
 
-  .touch-feedback:active:not(:disabled) {
-    transform: scale(0.97);
+  @media (prefers-reduced-motion: no-preference) {
+    .touch-feedback:active:not(:disabled) {
+      transform: scale(0.97);
+    }
   }
 }
 

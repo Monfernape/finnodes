@@ -152,7 +152,7 @@ export const LoginForm = () => {
       {!isAwaitingCode && (
         <form className="space-y-4" onSubmit={handleEmailLogin}>
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">Email address</Label>
             <Input
               id="email"
               type="email"
@@ -162,15 +162,15 @@ export const LoginForm = () => {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               disabled={loading || verifyingOtp}
-              className="h-12 rounded-2xl"
+              className="h-12 rounded-xl sm:h-12 sm:text-base lg:h-12 lg:rounded-xl"
             />
           </div>
           <Button
             type="submit"
-            className="h-12 w-full rounded-2xl"
+            className="h-12 w-full rounded-xl text-base sm:h-12 lg:h-12"
             disabled={loading || verifyingOtp}
           >
-            {loading ? "Sending code..." : "Send code"}
+            {loading ? "Sending code..." : "Send sign-in code"}
           </Button>
         </form>
       )}
@@ -204,13 +204,13 @@ export const LoginForm = () => {
               value={otp}
               onChange={(event) => setOtp(event.target.value)}
               disabled={loading || verifyingOtp}
-              className="h-12 rounded-2xl text-center tracking-[0.3em]"
+              className="h-12 rounded-xl sm:h-12 sm:text-base lg:h-12 lg:rounded-xl text-center tracking-[0.3em]"
               autoFocus
             />
           </div>
           <Button
             type="submit"
-            className="h-12 w-full rounded-2xl"
+            className="h-12 w-full rounded-xl text-base sm:h-12 lg:h-12"
             disabled={loading || verifyingOtp}
           >
             {verifyingOtp ? "Verifying..." : "Verify code"}

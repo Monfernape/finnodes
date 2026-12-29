@@ -93,13 +93,13 @@ export const TaxYearsList = ({ taxYears, slabs, summaries }: Props) => {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-2 gap-2 text-sm">
-                <div className="rounded-xl bg-muted/70 p-3">
+                <div className="py-1">
                   <p className="text-xs text-muted-foreground">Months covered</p>
                   <p className="mt-0.5 font-semibold">
                     {summary ? `${summary.monthsCovered} of 12` : "—"}
                   </p>
                 </div>
-                <div className="rounded-xl bg-muted/70 p-3">
+                <div className="py-1">
                   <p className="text-xs text-muted-foreground">
                     Taxable employees
                   </p>
@@ -107,7 +107,7 @@ export const TaxYearsList = ({ taxYears, slabs, summaries }: Props) => {
                     {summary ? summary.taxableEmployees : "—"}
                   </p>
                 </div>
-                <div className="col-span-2 rounded-xl bg-muted/70 p-3">
+                <div className="col-span-2 py-1">
                   <p className="text-xs text-muted-foreground">
                     Tax for the year
                   </p>
@@ -131,7 +131,7 @@ export const TaxYearsList = ({ taxYears, slabs, summaries }: Props) => {
                 <Button
                   type="button"
                   variant="outline"
-                  className="border-destructive/40 text-destructive hover:bg-destructive hover:text-destructive-foreground"
+                  className="border-transparent text-destructive hover:bg-destructive hover:text-destructive-foreground"
                   onClick={() => deleteTaxYear(taxYear.id)}
                 >
                   Delete

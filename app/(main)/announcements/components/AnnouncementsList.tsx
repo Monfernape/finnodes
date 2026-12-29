@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   CalendarDaysIcon,
   PencilIcon,
-  PlusIcon,
   SearchIcon,
 } from "lucide-react";
 
@@ -167,16 +166,6 @@ export const AnnouncementsList = ({ templates, calendarDates }: Props) => {
                 {group.description}
               </p>
             </div>
-            {/* Only general announcements can be added: a public holiday comes
-                from the calendar, not from anybody typing one in. */}
-            {group.category === AnnouncementCategory.General && (
-              <Button variant="outline" className="h-11 shrink-0" asChild>
-                <Link href={Routes.ADD_ANNOUNCEMENT}>
-                  <PlusIcon className="mr-2 h-4 w-4" />
-                  New announcement
-                </Link>
-              </Button>
-            )}
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">

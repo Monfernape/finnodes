@@ -66,29 +66,26 @@ export const Sidebar = ({ onNavigate, role, canAccessSales }: SidebarProps) => {
 
   return (
     <UISidebar>
-      <SidebarHeader className="relative flex items-start px-3 pb-2 pt-4">
+      <SidebarHeader className="relative flex items-start px-3 py-4">
         <Link
           href="/"
           prefetch
           onClick={handleNavigate}
           className="flex min-w-0 items-center gap-3 rounded-2xl p-2"
         >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+          <div className="flex h-12 w-9 shrink-0 items-center justify-center">
             <Image
               src="/icons/icon-192.png"
-              alt="DevNodes logo"
-              width={40}
-              height={40}
+              alt=""
+              width={58}
+              height={58}
               priority
-              className="h-10 w-10 object-contain"
+              className="h-[58px] w-[58px] max-w-none object-contain"
             />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-[1.75rem] font-semibold leading-none tracking-tight text-gray-950">
+            <p className="truncate text-[22px] font-semibold leading-none tracking-tight text-white">
               DevNodes
-            </p>
-            <p className="truncate pt-1 text-sm leading-none text-gray-500">
-              Company workspace
             </p>
           </div>
         </Link>
@@ -98,7 +95,7 @@ export const Sidebar = ({ onNavigate, role, canAccessSales }: SidebarProps) => {
             variant="ghost"
             size="icon"
             onClick={() => setOpenMobile(false)}
-            className="absolute right-3 top-3 h-10 w-10 rounded-full bg-white/90 shadow-sm backdrop-blur"
+            className="absolute right-3 top-3 h-10 w-10 rounded-full text-foreground bg-white/90 shadow-sm backdrop-blur"
             aria-label="Close navigation"
           >
             <X className="h-5 w-5" />
@@ -111,6 +108,7 @@ export const Sidebar = ({ onNavigate, role, canAccessSales }: SidebarProps) => {
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
                 asChild
+                className="h-11 gap-3 rounded-lg px-3.5 lg:h-[42px]"
                 isActive={isNavItemActive(pathname, item.href)}
               >
                 <Link href={item.href} prefetch onClick={handleNavigate}>
@@ -129,7 +127,7 @@ export const Sidebar = ({ onNavigate, role, canAccessSales }: SidebarProps) => {
           onMouseDown={(e) => e.preventDefault()}
           onTouchStart={(e) => e.preventDefault()}
           disabled={signingOut}
-          className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 disabled:cursor-not-allowed dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-50"
+          className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground transition hover:bg-sidebar-accent hover:text-sidebar-accent-foreground disabled:cursor-not-allowed dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-50"
         >
           <LogOutIcon className="h-4 w-4" />
           {signingOut ? "Signing out..." : "Sign out"}

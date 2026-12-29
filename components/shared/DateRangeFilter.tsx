@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { format } from "date-fns";
+import { format, isSameDay, isSameMonth, isSameYear, parseISO } from "date-fns";
 import { Calendar as CalendarIcon } from "lucide-react";
 import { DateRange } from "react-day-picker";
 
@@ -27,20 +27,29 @@ const getMonthStartAndEnd = ({
   let startDate = new Date(
     currentDate.getFullYear(),
     currentDate.getMonth(),
-    1
+    1,
   );
 
   let endDate = new Date(
     currentDate.getFullYear(),
     currentDate.getMonth() + 1,
-    0
+    0,
   );
 
-  if (from) startDate = new Date(from);
-  if (to) endDate = new Date(to);
+  if (from) startDate = parseISO(from);
+  if (to) endDate = parseISO(to);
 
   return { from: startDate, to: endDate };
 };
+
+function rangeLabel({ from, to }: DateRange) {
+  if (!from) return "Pick a date";
+  if (!to || isSameDay(from, to)) return format(from, "d MMM yyyy");
+  if (isSameMonth(from, to))
+    return format(from, "d") + "–" + format(to, "d MMM yyyy");
+  const start = format(from, isSameYear(from, to) ? "d MMM" : "d MMM yyyy");
+  return start + " – " + format(to, "d MMM yyyy");
+}
 
 export function DateRangeFilter({
   className = "",
@@ -50,7 +59,7 @@ export function DateRangeFilter({
     getMonthStartAndEnd({
       from: searchParams.get("from"),
       to: searchParams.get("to"),
-    })
+    }),
   );
   const router = useRouter();
   const pathname = usePathname();
@@ -70,30 +79,19 @@ export function DateRangeFilter({
   };
 
   return (
-    <div className={cn("grid gap-2", className)}>
+    <div className={cn("grid min-w-0 gap-2", className)}>
       <Popover>
         <PopoverTrigger asChild>
           <Button
             id="date"
             variant={"outline"}
             className={cn(
-              "w-full justify-start rounded-xl text-left font-normal sm:w-[280px]",
-              !dateRange && "text-muted-foreground"
+              "h-auto min-h-11 w-full justify-start whitespace-normal px-2 text-left text-[13px] font-normal sm:min-h-10 sm:w-auto sm:px-4 sm:text-sm lg:min-h-9",
+              !dateRange && "text-muted-foreground",
             )}
           >
-            <CalendarIcon className="mr-2 h-4 w-4" />
-            {dateRange?.from ? (
-              dateRange.to ? (
-                <>
-                  {format(dateRange.from, "LLL dd, y")} -{" "}
-                  {format(dateRange.to, "LLL dd, y")}
-                </>
-              ) : (
-                format(dateRange.from, "LLL dd, y")
-              )
-            ) : (
-              <span>Pick a date</span>
-            )}
+            <CalendarIcon className="mr-2 h-4 w-4 shrink-0" />
+            {dateRange ? rangeLabel(dateRange) : "Pick a date"}
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align="start">

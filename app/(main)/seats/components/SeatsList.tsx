@@ -23,7 +23,7 @@ import { createClient } from "@/utils/supabase/client";
 import { useToast } from "../../../../components/ui/use-toast";
 import { DatabaseTable } from "@/utils/supabase/db";
 import { cn } from "@/lib/utils";
-import { UserRoundIcon } from "lucide-react";
+import { PersonInitials } from "@/components/shared/PersonInitials";
 
 type Props = {
   seats: Seat[];
@@ -163,7 +163,7 @@ export const SeatsList = ({
             );
           })}
         </div>
-        <section className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm">
+        <section className="overflow-hidden rounded-[14px] border bg-card">
           <div className="border-b px-4 py-3 sm:px-5">
             <h2 className="font-semibold tracking-tight">Employees</h2>
             <p className="text-xs text-muted-foreground">
@@ -190,9 +190,7 @@ export const SeatsList = ({
                         prefetch
                         className="touch-feedback flex min-w-0 flex-1 items-center gap-3 rounded-xl"
                       >
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted">
-                          <UserRoundIcon className="h-5 w-5 text-muted-foreground" />
-                        </div>
+                        <PersonInitials name={seat.name} />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
                             <h3 className="truncate text-sm font-medium">{seat.name}</h3>
@@ -200,7 +198,7 @@ export const SeatsList = ({
                               className={cn(
                                 "shrink-0",
                                 seat.status === SeatStatus.Active
-                                  ? "bg-emerald-100 text-emerald-700 hover:bg-emerald-100"
+                                  ? "border-transparent bg-transparent px-0 text-muted-foreground hover:bg-transparent"
                                   : "bg-gray-100 text-gray-600 hover:bg-gray-100",
                               )}
                             >

@@ -43,8 +43,7 @@ export default async function MyTaxCprPage() {
       <div>
         <h1 className="text-xl font-semibold tracking-tight">Tax CPR</h1>
         <p className="text-sm text-muted-foreground">
-          The FBR receipt for tax deposited on your behalf, for whichever
-          period your consultant needs — pick a period below to download it.
+          Download a receipt for income tax deposited with the FBR.
         </p>
       </div>
       <TaxCprManage seat={seat} cprs={cprs ?? []} isManager={false} />

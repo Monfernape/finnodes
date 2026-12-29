@@ -198,14 +198,6 @@ export const ExpenseFormBuilder = ({ managers, expense }: Props) => {
         onSubmit={form.handleSubmit(onSubmit)}
         className="mx-auto grid w-full max-w-3xl gap-5 pb-24 sm:rounded-2xl sm:border sm:bg-card sm:p-6 sm:pb-6 sm:shadow-sm lg:grid-cols-2"
       >
-        <div className="space-y-1 lg:col-span-2">
-          <h2 className="text-lg font-semibold tracking-tight">
-            {isEditMode ? "Expense details" : "New expense"}
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            Add the amount, allocation method, and transaction date.
-          </p>
-        </div>
         <FormField
           control={form.control}
           name="title"

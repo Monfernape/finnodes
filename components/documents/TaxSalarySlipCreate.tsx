@@ -177,10 +177,8 @@ export const TaxSalarySlipCreate = ({
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted-foreground">
-            One statement for a whole tax year: what {seat.name} was paid month
-            by month and what income tax was deducted from it. The figures come
-            from the salary sheets actually dispatched, so the document
-            reconciles against a bank statement.
+            Generate a monthly breakdown of pay and income tax for {seat.name}
+            from dispatched salary sheets.
           </p>
 
           <div className="grid gap-4 md:grid-cols-3">

@@ -34,7 +34,7 @@ export default async function MyOneOnOnesPage() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
       <p className="text-sm text-gray-500">{year}</p>
-      <div className="grid gap-3">
+      <div className="grid divide-y overflow-hidden rounded-[14px] border bg-card">
         {Array.from({ length: 12 }, (_, index) => index + 1).map((month) => {
           const oneOnOne = byMonth.get(month);
           return (
@@ -43,8 +43,8 @@ export default async function MyOneOnOnesPage() {
               href={`/me/one-on-ones/${year}/${month}`}
               prefetch
             >
-              <Card className="rounded-lg transition-colors hover:bg-gray-50">
-                <CardContent className="flex items-center justify-between p-4">
+              <Card className="rounded-none border-0 transition-colors hover:bg-gray-50">
+                <CardContent className="flex items-center justify-between px-4 py-3 md:py-3">
                   <span className="font-medium text-gray-950">
                     {getMonthName(month)}
                   </span>
