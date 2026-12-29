@@ -81,15 +81,15 @@ export const SalarySheetsList = ({ sheets, items }: Props) => {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-2 gap-2 text-sm">
-                <div className="col-span-2 rounded-xl bg-muted/70 p-3">
+                <div className="col-span-2 py-1">
                   <p className="text-xs text-muted-foreground">Employees</p>
                   <p className="mt-0.5 font-semibold">{sheetItems.length}</p>
                 </div>
-                <div className="rounded-xl bg-muted/70 p-3">
+                <div className="py-1">
                   <p className="text-xs text-muted-foreground">Gross total</p>
                   <p className="mt-0.5 truncate font-semibold tabular-nums">{formatCurrency(totals.gross)}</p>
                 </div>
-                <div className="rounded-xl bg-muted/70 p-3">
+                <div className="py-1">
                   <p className="text-xs text-muted-foreground">Net total</p>
                   <p className="mt-0.5 truncate font-semibold tabular-nums">{formatCurrency(totals.net)}</p>
                 </div>
@@ -110,7 +110,7 @@ export const SalarySheetsList = ({ sheets, items }: Props) => {
                 <Button
                   type="button"
                   variant="outline"
-                  className="col-span-2 border-destructive/40 text-destructive hover:bg-destructive hover:text-destructive-foreground"
+                  className="col-span-2 border-transparent text-destructive hover:bg-destructive hover:text-destructive-foreground"
                   onClick={() => deleteSheet(sheet.id)}
                 >
                   Delete

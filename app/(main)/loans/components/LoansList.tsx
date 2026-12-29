@@ -67,7 +67,8 @@ import {
 } from "@/lib/loan";
 import { formatDate, formatShortDate } from "@/lib/date";
 import { format } from "date-fns";
-import { BanknoteIcon, CalendarIcon } from "lucide-react";
+import { PersonInitials } from "@/components/shared/PersonInitials";
+import { CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -337,9 +338,7 @@ export const LoansList = ({ loans, payments, seats, managers }: Props) => {
 
                 return (
                   <article key={loan.id} className="flex items-start gap-3 px-4 py-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted">
-                      <BanknoteIcon className="h-5 w-5 text-muted-foreground" />
-                    </div>
+                    <PersonInitials name={getLoanBorrowerName(loan, seats, managers)} />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <h3 className="truncate text-sm font-medium">
@@ -349,7 +348,7 @@ export const LoansList = ({ loans, payments, seats, managers }: Props) => {
                           className={
                             loan.status === LoanStatus.Completed
                               ? "bg-emerald-100 text-emerald-700 hover:bg-emerald-100"
-                              : "bg-amber-100 text-amber-700 hover:bg-amber-100"
+                              : "border-transparent bg-transparent px-0 text-muted-foreground hover:bg-transparent"
                           }
                         >
                           {loan.status === LoanStatus.Completed ? "Completed" : "Active"}

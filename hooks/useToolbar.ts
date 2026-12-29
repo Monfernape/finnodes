@@ -61,11 +61,13 @@ export const useToolbar = () => {
         return {
           title: "Expenses",
           addRoute: Routes.ADD_EXPENSE,
+          addLabel: "Add expense",
         };
       case pathname === Routes.LOANS:
         return {
           title: "Loans",
           addRoute: Routes.ADD_LOAN,
+          addLabel: "Add loan",
         };
       case pathname === Routes.ADD_LOAN:
         return {
@@ -73,9 +75,8 @@ export const useToolbar = () => {
           backRoute: Routes.LOANS,
         };
       case pathname.startsWith(Routes.EDIT_LOAN): {
-        const id = pathname.substring(Routes.EDIT_LOAN.length + 1);
         return {
-          title: `Edit Loan ${id}`,
+          title: "Edit loan",
           backRoute: Routes.LOANS,
         };
       }
@@ -85,10 +86,8 @@ export const useToolbar = () => {
           backRoute: Routes.HOME,
         };
       case pathname.startsWith(Routes.EDIT_EXPENSE): {
-        // Extract the 'id' parameter from the pathname
-        const id = pathname.substring(Routes.EDIT_EXPENSE.length + 1);
         return {
-          title: `Edit Expense ${id}`,
+          title: "Edit expense",
           backRoute: Routes.HOME,
         };
       }
@@ -97,6 +96,7 @@ export const useToolbar = () => {
         return {
           title: "Employees",
           addRoute: Routes.ADD_EMPLOYEE,
+          addLabel: "Add employee",
         };
       case pathname === Routes.ADD_SEATS:
       case pathname === Routes.ADD_EMPLOYEE:
@@ -130,7 +130,7 @@ export const useToolbar = () => {
 
         if (employeeRouteParts[2] === "one-on-ones") {
           return {
-            title: "1:1s",
+            title: "One-on-ones",
             backRoute: `${employeeBaseRoute}?tab=notes`,
           };
         }
@@ -195,6 +195,7 @@ export const useToolbar = () => {
         return {
           title: "Managers",
           addRoute: Routes.ADD_MANAGER,
+          addLabel: "Add manager",
         };
       case pathname === Routes.ADD_MANAGER:
         return {
@@ -210,8 +211,9 @@ export const useToolbar = () => {
       }
       case pathname === Routes.SALARIES:
         return {
-          title: "Salaries",
+          title: "Salary sheets",
           addRoute: Routes.ADD_SALARY_SHEET,
+          addLabel: "New sheet",
         };
       case pathname === Routes.ADD_SALARY_SHEET:
         return {
@@ -233,8 +235,9 @@ export const useToolbar = () => {
       }
       case pathname === Routes.TAX:
         return {
-          title: "Taxes",
+          title: "Tax years",
           addRoute: Routes.ADD_TAX_YEAR,
+          addLabel: "Add year",
         };
       case pathname === Routes.ADD_TAX_YEAR:
         return {
@@ -257,6 +260,8 @@ export const useToolbar = () => {
         return {
           title: "Announcements",
           addRoute: Routes.ADD_ANNOUNCEMENT,
+          addLabel: "New announcement",
+          mobileAddLabel: "New",
         };
       case pathname === Routes.ADD_ANNOUNCEMENT:
         return {
@@ -272,6 +277,7 @@ export const useToolbar = () => {
         return {
           title: "Sales",
           addRoute: Routes.ADD_SALES_LEAD,
+          addLabel: "Add lead",
         };
       case pathname === Routes.ADD_SALES_LEAD:
         return {
@@ -283,6 +289,8 @@ export const useToolbar = () => {
           title: "Strategies",
           backRoute: Routes.SALES,
           addRoute: Routes.ADD_SALES_STRATEGY,
+          addLabel: "New strategy",
+          mobileAddLabel: "New",
         };
       case pathname === Routes.ADD_SALES_STRATEGY:
         return {
@@ -321,13 +329,17 @@ export const useToolbar = () => {
         };
       case pathname === Routes.ME_ONE_ON_ONES:
         return {
-          title: "1:1s",
+          title: "One-on-ones",
         };
       case pathname.startsWith(`${Routes.ME_ONE_ON_ONES}/`):
         return {
           title: "1:1",
           backRoute: Routes.ME_ONE_ON_ONES,
         };
+      case pathname === "/me/tax-cpr":
+        return { title: "Tax receipts" };
+      case pathname === "/me/tax-salary-slip":
+        return { title: "Tax salary slip" };
       case pathname === Routes.ME_REVIEWS:
         return {
           title: "Reviews",

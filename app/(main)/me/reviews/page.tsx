@@ -71,7 +71,7 @@ export default async function MyReviewsPage() {
       {latestReview && (
         <EmployeeReviewDocumentForm
           performanceReviewId={latestReview.id}
-          reviewTitle={`${reviewCycle?.name ?? "Performance"} review`}
+          reviewTitle={reviewCycle?.name ?? "Performance review"}
           reviewMeta="Performance review"
           authorEmail={access.email}
           selfReview={byType.get(ReviewSectionType.SelfReview) ?? null}

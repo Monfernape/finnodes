@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
 import { SalarySlip, SalarySlipLine } from "@/entities";
+import { MobilePaySummary } from "@/components/documents/MobilePaySummary";
+import { formatSalaryMonth } from "@/lib/salary";
 import { SalarySlipPreview } from "@/components/documents/SalarySlipPreview";
 import { SalarySlipDownloadButton } from "@/components/documents/DocumentDownloadButton";
 import { Button } from "@/components/ui/button";
@@ -53,6 +55,12 @@ export default async function EmployeeSalarySlipPage({
         </Button>
         <SalarySlipDownloadButton slip={slip} lines={lines ?? []} />
       </div>
+      <MobilePaySummary
+        title={`${formatSalaryMonth(slip.month, slip.year)} · ${slip.employee_name}`}
+        gross={slip.gross_salary}
+        net={slip.net_salary}
+        deductions={slip.total_deductions}
+      />
       <SalarySlipPreview slip={slip} lines={lines ?? []} />
     </div>
   );

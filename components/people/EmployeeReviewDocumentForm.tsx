@@ -232,8 +232,7 @@ export function EmployeeReviewDocumentForm({
             {reviewTitle}
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-gray-500">
-            A consolidated performance review document. Submitted sections are
-            shown as read-only responses; draft sections remain editable.
+            You can edit draft sections until you submit them.
           </p>
         </header>
         <div className="space-y-12">

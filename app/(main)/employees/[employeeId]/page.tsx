@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EmployeeTabs } from "./EmployeeTabs";
 import { notFound } from "next/navigation";
 import {
   ArrowRightIcon,
@@ -46,17 +47,6 @@ import { getServerPeopleAccess } from "@/utils/auth/server-access";
 import { PeopleRole } from "@/utils/auth/people-access";
 import { getCurrentYear, getMonthName } from "@/lib/people";
 import { toTaxSlipPayRows } from "@/lib/taxSalarySlip";
-
-const EMPLOYEE_TABS = [
-  { label: "Profile", value: "profile" },
-  { label: "Notes", value: "notes" },
-  { label: "Salary slips", value: "salary-slips" },
-  { label: "Tax salary slip", value: "tax-salary-slip" },
-  { label: "Tax CPR", value: "tax-cpr" },
-  { label: "Salary disbursement", value: "salary-disbursements" },
-  { label: "Experience letters", value: "experience-letters" },
-  { label: "Edit", value: "edit" },
-];
 
 const formatCurrency = (value: number | string | null | undefined) =>
   Number(value ?? 0).toLocaleString("en-PK", {
@@ -132,39 +122,6 @@ const WorkspaceLink = ({
       </CardContent>
     </Card>
   </Link>
-);
-
-const EmployeeTabs = ({
-  employeeId,
-  activeTab,
-}: {
-  employeeId: number;
-  activeTab: string;
-}) => (
-  <nav className="flex overflow-x-auto border-b border-gray-200 px-4 [-ms-overflow-style:none] [scrollbar-width:none] sm:px-5 [&::-webkit-scrollbar]:hidden">
-    {EMPLOYEE_TABS.map((item) => {
-      const isActive = activeTab === item.value;
-      const href =
-        item.value === "profile"
-          ? `/employees/${employeeId}`
-          : `/employees/${employeeId}?tab=${item.value}`;
-
-      return (
-        <Link
-          key={item.value}
-          href={href}
-          prefetch
-          className={
-            isActive
-              ? "relative -mb-px flex h-12 shrink-0 items-center border-b-2 border-gray-950 px-1 text-sm font-semibold text-gray-950"
-              : "relative -mb-px flex h-12 shrink-0 items-center border-b-2 border-transparent px-1 text-sm font-medium text-gray-500 transition-colors hover:text-gray-950"
-          }
-        >
-          <span className="px-3">{item.label}</span>
-        </Link>
-      );
-    })}
-  </nav>
 );
 
 // Everything the tax salary slip is built from: the tax years the company has
@@ -366,14 +323,9 @@ export default async function EmployeePage({
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-5">
       <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-        <div className="border-b border-gray-100 bg-gray-50/80 px-4 py-3 sm:px-5">
-          <div className="min-w-0">
-            <p className="text-xs font-medium text-gray-500">Employee record</p>
-            <p className="mt-1 text-sm text-gray-600">
-              Profile, notes, and employee setup.
-            </p>
-          </div>
-        </div>
+        {normalizedTab !== "profile" && (
+          <h2 className="px-4 pt-4 font-semibold sm:px-5">{employee.name}</h2>
+        )}
         <EmployeeTabs
           employeeId={employee.id}
           activeTab={normalizedTab}

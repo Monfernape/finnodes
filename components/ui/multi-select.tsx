@@ -27,6 +27,7 @@ interface MultiSelectProps {
   options: OptionType[];
   selected: OptionType[];
   onChange: (value: OptionType[]) => void;
+  label: string;
   className?: string;
 }
 
@@ -34,8 +35,8 @@ export const MultiSelect = ({
   options,
   selected,
   onChange,
+  label,
   className,
-  ...props
 }: MultiSelectProps) => {
   const [open, setOpen] = React.useState(false);
 
@@ -44,44 +45,42 @@ export const MultiSelect = ({
   };
 
   return (
-    <Popover open={open} onOpenChange={setOpen} {...props}>
-      <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          role="combobox"
-          aria-expanded={open}
-          className={`w-full justify-between ${
-            selected.length > 1 ? "h-full" : "h-10"
-          }`}
-          onClick={() => setOpen(!open)}
-        >
-          <div className="flex gap-1 flex-wrap">
+    <Popover open={open} onOpenChange={setOpen}>
+      <div className="space-y-2">
+        <PopoverTrigger asChild>
+          <Button
+            type="button"
+            variant="outline"
+            aria-label={label}
+            className="w-full justify-between font-normal"
+          >
+            {selected.length ? `${selected.length} selected` : label}
+            <ChevronDownIcon className="h-4 w-4 opacity-50" />
+          </Button>
+        </PopoverTrigger>
+        {selected.length > 0 && (
+          <ul className="flex flex-wrap gap-1.5">
             {selected.map((item) => (
-              <Badge variant="secondary" key={item.value} className="mr-1 mb-1">
-                {item.label}
-                <button
-                  className="ml-1 ring-offset-background rounded-full outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      handleUnselect(item.value);
-                    }
-                  }}
-                  onMouseDown={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                  }}
+              <li key={item.value} className="max-w-full">
+                <Badge
+                  variant="secondary"
+                  className="max-w-full rounded-lg py-0 pr-0"
                 >
-                  <Cross1Icon
-                    className="h-3 w-3 text-muted-foreground hover:text-foreground"
+                  <span className="truncate">{item.label}</span>
+                  <button
+                    type="button"
+                    aria-label={`Remove ${item.label}`}
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-lg hover:bg-border focus-visible:ring-2 focus-visible:ring-ring"
                     onClick={() => handleUnselect(item.value)}
-                  />
-                </button>
-              </Badge>
+                  >
+                    <Cross1Icon className="h-3 w-3" />
+                  </button>
+                </Badge>
+              </li>
             ))}
-          </div>
-          <ChevronDownIcon className="h-4 w-4 shrink-0 opacity-50" />
-        </Button>
-      </PopoverTrigger>
+          </ul>
+        )}
+      </div>
       <PopoverContent className="w-full p-0 min-w-[var(--radix-popover-trigger-width)]">
         <Command className={className}>
           <CommandInput placeholder="Search ..." />
@@ -95,7 +94,7 @@ export const MultiSelect = ({
                     onChange(
                       selected.find((s) => s.value === option.value)
                         ? selected.filter((item) => item.value !== option.value)
-                        : [...selected, option]
+                        : [...selected, option],
                     );
                     setOpen(true);
                   }}
@@ -105,7 +104,7 @@ export const MultiSelect = ({
                       "mr-2 h-4 w-4",
                       selected.find((s) => s.value === option.value)
                         ? "opacity-100"
-                        : "opacity-0"
+                        : "opacity-0",
                     )}
                   />
                   {option.label}

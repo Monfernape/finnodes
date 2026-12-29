@@ -82,11 +82,11 @@ export const SalesLeadsList = ({
 
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-4 divide-x rounded-[14px] border bg-card py-3">
         <SummaryTile
           label="Due now"
           value={summary.due}
-          tone={summary.due > 0 ? "urgent" : "plain"}
+          tone="plain"
         />
         <SummaryTile
           label="Overdue"
@@ -280,12 +280,10 @@ const SUMMARY_TONE: Record<SummaryTileProps["tone"], string> = {
 };
 
 const SummaryTile = ({ label, value, tone }: SummaryTileProps) => (
-  <Card>
-    <CardContent className="p-4">
-      <p className="text-xs font-medium text-muted-foreground">{label}</p>
-      <p className={cn("pt-1 text-2xl font-semibold", SUMMARY_TONE[tone])}>
-        {value}
-      </p>
-    </CardContent>
-  </Card>
+  <div className="min-w-0 px-1.5 sm:px-4">
+    <p className="text-[11px] font-medium text-muted-foreground sm:text-xs">{label}</p>
+    <p className={cn("pt-1 text-xl font-semibold tabular-nums sm:text-2xl", SUMMARY_TONE[tone])}>
+      {value}
+    </p>
+  </div>
 );

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
-import dynamic from "next/dynamic";
+import { ExpenseStats } from "./components/ExpenseStats";
 import { createClient } from "@/utils/supabase/server";
 import { DatabaseTable } from "@/utils/supabase/db";
 import {
@@ -22,23 +22,6 @@ import { getDateRangeBounds } from "@/lib/date";
 export const metadata: Metadata = {
   title: "Reports",
 };
-
-const ExpenseStats = dynamic(
-  () =>
-    import("./components/ExpenseStats").then((module) => module.ExpenseStats),
-  {
-    loading: () => (
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-2">
-        {Array.from({ length: 3 }).map((_, index) => (
-          <div
-            key={index}
-            className="h-52 animate-pulse rounded-xl border bg-muted/40"
-          />
-        ))}
-      </div>
-    ),
-  }
-);
 
 const Page = async ({
   searchParams,
@@ -124,7 +107,7 @@ const Page = async ({
   const perSeatExpenses = expenseGroups[ExpenseType.PerSeat] || [];
 
   const managersWithExpenseShare: ExpenseReport[] = managers.map((manager) => {
-    const managerSeatShare = manager.seats.length / seats.length;
+    const managerSeatShare = seats.length ? manager.seats.length / seats.length : 0;
     const sharedExpense =
       sharedExpenses.reduce((acc, expense) => acc + expense.amount, 0) /
       managers.length;
@@ -146,7 +129,7 @@ const Page = async ({
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
-      <div className="rounded-2xl border border-border/70 bg-card p-2 shadow-sm sm:flex sm:justify-end">
+      <div className="sm:flex">
         <DateRangeFilter className="w-full sm:w-auto" />
       </div>
       <ExpenseReportTable expenseReport={managersWithExpenseShare} />

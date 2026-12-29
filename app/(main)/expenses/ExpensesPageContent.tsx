@@ -59,7 +59,7 @@ export const ExpensesPageContent = async ({
 
     if (selectedManager) {
       const managerId = selectedManager.id;
-      const managerSeatShare = selectedManager.seats.length / seats.length;
+      const managerSeatShare = seats.length ? selectedManager.seats.length / seats.length : 0;
 
       const perUnitExpenses = expenses.filter(
         (expense) =>
@@ -84,21 +84,13 @@ export const ExpensesPageContent = async ({
     }
   }
 
-  const totalSumOfExpenses = expenses.reduce(
-    (acc, expense) => acc + expense.amount,
-    0
-  );
-
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
-      <div className="grid grid-cols-1 gap-2 rounded-2xl border border-border/70 bg-card p-2 shadow-sm sm:flex sm:flex-wrap sm:items-center sm:justify-end">
+      <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:flex sm:items-center">
         <ExpenseManagerFilter managers={managers} />
         <DateRangeFilter className="w-full sm:w-auto" />
       </div>
-      <ExpenseListSummary
-        manager={selectedManager}
-        totalSum={totalSumOfExpenses}
-      />
+      <ExpenseListSummary expenses={expenses} />
       <ExpensesList expenses={expenses} managers={managers} />
     </div>
   );

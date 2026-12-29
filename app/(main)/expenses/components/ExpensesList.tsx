@@ -7,7 +7,8 @@ import {
   Table,
   TableCell,
 } from "@/components/ui/table";
-import { ExpenseType, Manager } from "@/entities";
+import { expenseLabels, formatExpense } from "@/lib/expenses";
+import { Manager } from "@/entities";
 import { Expense } from "@/entities";
 import { formatDate, formatShortDate } from "@/lib/date";
 import {
@@ -29,13 +30,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { DatabaseTable } from "@/utils/supabase/db";
-import { CalendarDaysIcon, ReceiptTextIcon } from "lucide-react";
-
-const ExpenseTypeMapper = {
-  [ExpenseType.Shared]: "Shared",
-  [ExpenseType.PerUnit]: "Per Unit",
-  [ExpenseType.PerSeat]: "Per Employee",
-};
+import { ReceiptTextIcon } from "lucide-react";
 
 type Props = {
   expenses: Expense[];
@@ -51,13 +46,6 @@ export const ExpensesList = ({ expenses, managers }: Props) => {
   const manager = managers.find(
     (x) => x.id.toString() === searchParams.get("manager")
   );
-
-  const formatAmount = (amount: number) =>
-    new Intl.NumberFormat("en-PK", {
-      style: "currency",
-      currency: "PKR",
-      maximumFractionDigits: 0,
-    }).format(amount);
 
   const renderActions = (expense: Expense) => (
     <DropdownMenu>
@@ -115,7 +103,7 @@ export const ExpensesList = ({ expenses, managers }: Props) => {
   };
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm">
+    <section className="overflow-hidden rounded-[14px] border bg-card">
       <div className="flex items-center justify-between border-b px-4 py-3 sm:px-5">
         <div>
           <h2 className="font-semibold tracking-tight">Recent expenses</h2>
@@ -155,25 +143,21 @@ export const ExpensesList = ({ expenses, managers }: Props) => {
             {expenses.map((expense) => (
               <article
                 key={expense.id}
-                className="flex min-w-0 items-center gap-3 px-4 py-3"
+                className="flex min-w-0 items-center gap-2 px-4 py-2.5"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted">
-                  <ReceiptTextIcon className="h-5 w-5 text-muted-foreground" />
-                </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="truncate text-sm font-medium">
                       {capitalize(expense.title)}
                     </h3>
                     <p className="shrink-0 text-sm font-semibold tabular-nums">
-                      {formatAmount(expense.amount)}
+                      {formatExpense(expense.amount)}
                     </p>
                   </div>
                   <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
-                    <span>{ExpenseTypeMapper[expense.type]}</span>
+                    <span>{expenseLabels[expense.type]}</span>
                     <span aria-hidden="true">·</span>
                     <span className="inline-flex items-center gap-1">
-                      <CalendarDaysIcon className="h-3.5 w-3.5" />
                       {formatShortDate(expense.created_at)}
                     </span>
                   </div>
@@ -191,19 +175,23 @@ export const ExpensesList = ({ expenses, managers }: Props) => {
             <TableHead className="text-right">
               Amount
             </TableHead>
-            <TableHead>Created At</TableHead>
+            <TableHead>Created</TableHead>
             <TableHead className="text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {expenses.map((expense) => (
             <TableRow key={expense.id}>
-              <TableCell>{capitalize(expense.title)}</TableCell>
-              <TableCell>{ExpenseTypeMapper[expense.type]}</TableCell>
-              <TableCell className="text-right tabular-nums">
-                {formatAmount(expense.amount)}
+              <TableCell className="font-medium">{capitalize(expense.title)}</TableCell>
+              <TableCell>{expenseLabels[expense.type]}</TableCell>
+              <TableCell className="text-right font-semibold tabular-nums">
+                {formatExpense(expense.amount)}
               </TableCell>
-              <TableCell>{formatDate(expense.created_at)}</TableCell>
+              <TableCell>
+                <time dateTime={expense.created_at} title={formatDate(expense.created_at)}>
+                  {formatShortDate(expense.created_at)}
+                </time>
+              </TableCell>
               <TableCell className="text-right">
                 {renderActions(expense)}
               </TableCell>

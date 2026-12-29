@@ -1,12 +1,5 @@
 "use client";
-import {
-  Bar,
-  BarChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { formatExpense, summarizeExpenses } from "@/lib/expenses";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Expense, ExpenseReport } from "@/entities";
 import { useMemo } from "react";
@@ -45,18 +38,15 @@ const getCurrentSadqaTurn = (fromDate: string) => {
 };
 
 export function ExpenseStats({ expenses, expenseReport }: Props) {
-  const searcParams = useSearchParams();
-  const from = searcParams.get("from") || "";
+  const searchParams = useSearchParams();
+  const from = searchParams.get("from") || "";
 
-  const totalExpenses = expenses.reduce(
-    (acc, expense) => acc + expense.amount,
-    0
+  const { total: totalExpenses } = summarizeExpenses(expenses);
+
+  const ranked = [...expenseReport].sort(
+    (a, b) => b.totalExpense - a.totalExpense,
   );
-
-  const expensePerManager = expenseReport.map((report) => ({
-    managerName: report.managerName,
-    totalExpense: report.totalExpense,
-  }));
+  const highest = ranked[0]?.totalExpense ?? 0;
 
   const sadqaAmount =
     expenses.find((expense) => expense.title.toLowerCase().includes("sadqa"))
@@ -65,22 +55,21 @@ export function ExpenseStats({ expenses, expenseReport }: Props) {
   const { turn, month } = useMemo(() => getCurrentSadqaTurn(from), [from]);
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-2">
-      {/** Total Expense */}
-      <Card className="bg-gray-950 text-white">
+    <div className="grid gap-4 xl:grid-cols-[1fr_1.65fr_1fr]">
+      {/** Total expenses */}
+      <Card className="bg-primary text-primary-foreground">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-base font-normal">Total Expense</CardTitle>
+          <CardTitle className="text-base font-normal">
+            Total expenses
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">
-            {new Intl.NumberFormat("en-PK", {
-              style: "currency",
-              currency: "PKR",
-              maximumFractionDigits: 0,
-            }).format(totalExpenses)}
+            {formatExpense(totalExpenses)}
           </div>
           <p className="mt-1 text-xs text-gray-400">
-            Across {expenses.length} {expenses.length === 1 ? "transaction" : "transactions"}
+            Across {expenses.length}{" "}
+            {expenses.length === 1 ? "transaction" : "transactions"}
           </p>
         </CardContent>
       </Card>
@@ -92,19 +81,33 @@ export function ExpenseStats({ expenses, expenseReport }: Props) {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground">
-            Comparing {expensePerManager.length} {expensePerManager.length === 1 ? "manager" : "managers"}
-          </p>
-          <div className="mt-4 h-[80px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={expensePerManager}>
-                <XAxis dataKey="managerName" />
-                <YAxis />
-                <Tooltip />
-                <Bar dataKey="totalExpense" />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
+          {ranked.length === 0 && (
+            <p className="text-sm text-muted-foreground">No active managers</p>
+          )}
+          <ol className="space-y-3 text-sm">
+            {ranked.map(({ managerName, totalExpense }, index) => (
+              <li
+                key={index}
+                className="grid grid-cols-[1fr_1fr_auto] items-center gap-3"
+              >
+                <span className="break-words">{managerName}</span>
+                <div aria-hidden="true" className="h-2 rounded-full bg-muted">
+                  <div
+                    className="h-full rounded-full bg-primary"
+                    style={{
+                      width:
+                        highest > 0
+                          ? Math.max(0, totalExpense / highest) * 100 + "%"
+                          : 0,
+                    }}
+                  />
+                </div>
+                <span className="text-right font-medium tabular-nums">
+                  {formatExpense(totalExpense)}
+                </span>
+              </li>
+            ))}
+          </ol>
         </CardContent>
       </Card>
       {/** Sadqa Card */}
@@ -116,11 +119,7 @@ export function ExpenseStats({ expenses, expenseReport }: Props) {
           <div className="text-2xl font-bold">{turn}</div>
           <p className="text-xs text-muted-foreground">For month of {month}</p>
           <div className="h-[80px] text-2xl font-bold py-4">
-            {new Intl.NumberFormat("en-PK", {
-              style: "currency",
-              currency: "PKR",
-              maximumFractionDigits: 0,
-            }).format(sadqaAmount)}
+            {formatExpense(sadqaAmount)}
           </div>
         </CardContent>
       </Card>

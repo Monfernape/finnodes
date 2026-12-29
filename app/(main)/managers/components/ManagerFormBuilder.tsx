@@ -147,14 +147,6 @@ export const ManagerFormBuilder = ({ seats, manager }: Props) => {
         onSubmit={form.handleSubmit(onSubmit)}
         className="mx-auto grid w-full max-w-3xl gap-5 pb-24 sm:rounded-2xl sm:border sm:bg-card sm:p-6 sm:pb-6 sm:shadow-sm lg:grid-cols-2"
       >
-        <div className="space-y-1 lg:col-span-2">
-          <h2 className="text-lg font-semibold tracking-tight">
-            {isEditMode ? "Manager details" : "New manager"}
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            Add contact information and assign employees.
-          </p>
-        </div>
         <FormField
           control={form.control}
           name="name"
@@ -186,8 +178,9 @@ export const ManagerFormBuilder = ({ seats, manager }: Props) => {
           name="seats"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Select employees</FormLabel>
+              <FormLabel>Employees</FormLabel>
               <MultiSelect
+                label="Select employees"
                 selected={field.value}
                 options={seatMenuOption}
                 onChange={(value) => form.setValue("seats", value)}
