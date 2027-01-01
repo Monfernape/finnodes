@@ -31,12 +31,14 @@ import { createClient } from "@/utils/supabase/client";
 import { useToast } from "@/components/ui/use-toast";
 import { useParams, useRouter } from "next/navigation";
 import { Routes } from "@/hooks/useToolbar";
-import { Expense, ExpenseType, Manager } from "@/entities";
+import { Expense, ExpenseCompany, ExpenseType, Manager } from "@/entities";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { ExpenseCompanyAvatar } from "./ExpenseCompanyAvatar";
+import { companyLabels } from "@/lib/expenses";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
@@ -71,6 +73,7 @@ const perUnitExpensSchema = z.object({
   }),
   title: z.string({ required_error: "Title is required" }),
   amount: z.string({ required_error: "Amount cannot be empty" }),
+  company: z.nativeEnum(ExpenseCompany),
   created_at: z.date(),
 });
 
@@ -78,6 +81,7 @@ const baseExpenseSchema = z.object({
   type: z.enum([ExpenseType.Shared, ExpenseType.PerSeat]),
   title: z.string({ required_error: "Title is required" }),
   amount: z.string({ required_error: "Amount cannot be empty" }),
+  company: z.nativeEnum(ExpenseCompany),
   created_at: z.date(),
 });
 
@@ -100,6 +104,7 @@ export const ExpenseFormBuilder = ({ managers, expense }: Props) => {
       isEditMode && expense
         ? {
             title: expense.title,
+            company: expense.company ?? ExpenseCompany.DevNodes,
             type: expense.type,
             amount: expense.amount.toString(),
             unit_manager: expense.unit_manager
@@ -109,6 +114,7 @@ export const ExpenseFormBuilder = ({ managers, expense }: Props) => {
           }
         : {
             title: undefined,
+            company: ExpenseCompany.DevNodes,
             type: ExpenseType.PerSeat,
             amount: undefined,
             created_at: new Date(),
@@ -136,6 +142,7 @@ export const ExpenseFormBuilder = ({ managers, expense }: Props) => {
         throw error;
       }
       markRouteStale(Routes.HOME);
+      markRouteStale(Routes.REPORTS);
       router.push(Routes.HOME);
       toast({
         title: "Expense saved",
@@ -174,6 +181,7 @@ export const ExpenseFormBuilder = ({ managers, expense }: Props) => {
         description: `Expense "${data?.[0].title}" has been updated.`,
       });
       markRouteStale(Routes.HOME);
+      markRouteStale(Routes.REPORTS);
       router.push(Routes.HOME);
     } catch (error) {
       toast({
@@ -207,6 +215,31 @@ export const ExpenseFormBuilder = ({ managers, expense }: Props) => {
               <FormControl>
                 <Input placeholder="Rent, utility..." {...field} />
               </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="company"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Company</FormLabel>
+              <Select onValueChange={field.onChange} value={field.value}>
+                <FormControl>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {Object.values(ExpenseCompany).map((company) => (
+                    <SelectItem key={company} value={company} textValue={companyLabels[company]}>
+                      <span className="inline-flex items-center gap-2">
+                        <ExpenseCompanyAvatar company={company} decorative />
+                        <span>{companyLabels[company]}</span>
+                      </span>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               <FormMessage />
             </FormItem>
           )}

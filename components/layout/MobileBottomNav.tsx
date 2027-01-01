@@ -30,17 +30,15 @@ import type { PeopleRole } from "@/utils/auth/people-access";
 
 const isNavItemActive = (pathname: string, href: string) =>
   href === "/"
-    ? pathname === "/" || pathname === "/expenses"
+    ? pathname === "/" || pathname === "/expenses" || pathname === "/reports"
     : pathname === href || pathname.startsWith(`${href}/`);
 
 type MobileBottomNavProps = {
   role?: PeopleRole | null;
-  canAccessSales?: boolean;
 };
 
 export function MobileBottomNav({
   role,
-  canAccessSales,
 }: MobileBottomNavProps) {
   const pathname = usePathname();
   const router = useRouter();
@@ -48,12 +46,12 @@ export function MobileBottomNav({
   const [open, setOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const navigationItems = useMemo(
-    () => getNavigationItems(role, canAccessSales),
-    [role, canAccessSales]
+    () => getNavigationItems(role),
+    [role]
   );
   const primaryItems = useMemo(
-    () => getMobilePrimaryNavItems(role, canAccessSales),
-    [role, canAccessSales]
+    () => getMobilePrimaryNavItems(role),
+    [role]
   );
 
   useRoutePrefetch(navigationItems.map((item) => item.href));
