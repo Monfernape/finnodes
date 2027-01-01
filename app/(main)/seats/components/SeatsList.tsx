@@ -187,7 +187,7 @@ export const SeatsList = ({
                     <article key={seat.id} className="flex items-center gap-2 px-4 py-3">
                       <Link
                         href={`/employees/${seat.id}`}
-                        prefetch
+                        prefetch={false}
                         className="touch-feedback flex min-w-0 flex-1 items-center gap-3 rounded-xl"
                       >
                         <PersonInitials name={seat.name} />

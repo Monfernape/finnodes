@@ -20,7 +20,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
-import { NAVIGATION_ITEMS, getNavigationItems } from "./navigation";
+import { getNavigationItems } from "./navigation";
 import type { PeopleRole } from "@/utils/auth/people-access";
 
 const isNavItemActive = (pathname: string, href: string) =>
@@ -38,13 +38,14 @@ export const Sidebar = ({ onNavigate, role }: SidebarProps) => {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
   const [signingOut, setSigningOut] = useState(false);
-  const { isMobile, setOpenMobile } = useSidebar();
+  const { isMobile, openMobile, setOpenMobile } = useSidebar();
   const navigationItems = useMemo(
     () => getNavigationItems(role),
     [role]
   );
 
-  useRoutePrefetch(["/", ...navigationItems.map((item) => item.href)]);
+  // A closed drawer should not start requests for its destinations.
+  useRoutePrefetch(useMemo(() => openMobile ? ["/"] : [], [openMobile]));
 
   const handleNavigate = () => {
     onNavigate?.();
@@ -68,7 +69,7 @@ export const Sidebar = ({ onNavigate, role }: SidebarProps) => {
       <SidebarHeader className="relative flex items-start px-3 py-4">
         <Link
           href="/"
-          prefetch
+          prefetch={null}
           onClick={handleNavigate}
           className="flex min-w-0 items-center gap-3 rounded-2xl p-2"
         >
@@ -110,7 +111,7 @@ export const Sidebar = ({ onNavigate, role }: SidebarProps) => {
                 className="h-11 gap-3 rounded-lg px-3.5 lg:h-[42px]"
                 isActive={isNavItemActive(pathname, item.href)}
               >
-                <Link href={item.href} prefetch onClick={handleNavigate}>
+                <Link href={item.href} prefetch={null} onClick={handleNavigate}>
                   <item.icon className="h-4 w-4" />
                   <span>{item.title}</span>
                 </Link>

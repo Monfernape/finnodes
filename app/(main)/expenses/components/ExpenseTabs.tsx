@@ -16,6 +16,7 @@ export function ExpenseTabs({ reports = false, dates: { from, to } }: Props) {
         <Link
           key={pathname}
           href={{ pathname, query }}
+          prefetch={!active}
           aria-current={active ? "page" : undefined}
           className="-mb-px flex min-h-11 items-center border-b-2 border-transparent px-1 text-sm font-medium text-muted-foreground hover:text-foreground aria-[current=page]:border-foreground aria-[current=page]:text-foreground"
         >
