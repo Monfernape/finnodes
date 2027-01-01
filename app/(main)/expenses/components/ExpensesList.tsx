@@ -7,9 +7,11 @@ import {
   Table,
   TableCell,
 } from "@/components/ui/table";
+import { ExpenseCompanyAvatar } from "./ExpenseCompanyAvatar";
+import { markRouteStale } from "@/hooks/useRefreshStaleRoutes";
+import { Routes } from "@/hooks/useToolbar";
 import { expenseLabels, formatExpense } from "@/lib/expenses";
-import { Manager } from "@/entities";
-import { Expense } from "@/entities";
+import { Expense, Manager } from "@/entities";
 import { formatDate, formatShortDate } from "@/lib/date";
 import {
   DropdownMenu,
@@ -93,6 +95,7 @@ export const ExpensesList = ({ expenses, managers }: Props) => {
         title: "Expense deleted",
         description: `Expense has been deleted.`,
       });
+      markRouteStale(Routes.REPORTS);
       router.refresh();
     } catch (error) {
       toast({
@@ -145,6 +148,7 @@ export const ExpensesList = ({ expenses, managers }: Props) => {
                 key={expense.id}
                 className="flex min-w-0 items-center gap-2 px-4 py-2.5"
               >
+                <ExpenseCompanyAvatar company={expense.company} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="truncate text-sm font-medium">
@@ -154,7 +158,7 @@ export const ExpensesList = ({ expenses, managers }: Props) => {
                       {formatExpense(expense.amount)}
                     </p>
                   </div>
-                  <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                     <span>{expenseLabels[expense.type]}</span>
                     <span aria-hidden="true">·</span>
                     <span className="inline-flex items-center gap-1">
@@ -182,7 +186,12 @@ export const ExpensesList = ({ expenses, managers }: Props) => {
         <TableBody>
           {expenses.map((expense) => (
             <TableRow key={expense.id}>
-              <TableCell className="font-medium">{capitalize(expense.title)}</TableCell>
+              <TableCell className="font-medium">
+                <div className="flex items-center gap-2">
+                  <ExpenseCompanyAvatar company={expense.company} />
+                  {capitalize(expense.title)}
+                </div>
+              </TableCell>
               <TableCell>{expenseLabels[expense.type]}</TableCell>
               <TableCell className="text-right font-semibold tabular-nums">
                 {formatExpense(expense.amount)}

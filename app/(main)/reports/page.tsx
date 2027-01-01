@@ -1,3 +1,6 @@
+import { loadExpenses } from "@/utils/supabase/expenses";
+import { ExpenseTabs } from "../expenses/components/ExpenseTabs";
+import { MonthlyCompanyReport } from "./components/MonthlyCompanyReport";
 import type { Metadata } from "next";
 import React from "react";
 import { ExpenseStats } from "./components/ExpenseStats";
@@ -39,19 +42,13 @@ const Page = async ({
   });
 
   const [
-    { data: _expenses = [] },
+    expenses,
     { data: _seats },
     { data: _managers },
     { data: _loans },
     { data: _loanPayments },
   ] = await Promise.all([
-    supabaseClient
-      .from(DatabaseTable.Expenses)
-      .select()
-      .order("created_at", { ascending: false })
-      .gte("created_at", startDate)
-      .lt("created_at", endDate)
-      .returns<Expense[]>(),
+    loadExpenses(supabaseClient, startDate, endDate),
     supabaseClient
       .from(DatabaseTable.Seats)
       .select()
@@ -71,7 +68,6 @@ const Page = async ({
       .returns<LoanPayment[]>(),
   ]);
 
-  const expenses = _expenses || [];
   const seats = _seats || [];
   const managers = _managers || [];
   const loans = _loans || [];
@@ -129,9 +125,11 @@ const Page = async ({
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
+      <ExpenseTabs reports dates={resolvedSearchParams} />
       <div className="sm:flex">
         <DateRangeFilter className="w-full sm:w-auto" />
       </div>
+      <MonthlyCompanyReport expenses={expenses} startDate={startDate} endDate={endDate} />
       <ExpenseReportTable expenseReport={managersWithExpenseShare} />
       <ExpenseStats
         expenses={expenses}

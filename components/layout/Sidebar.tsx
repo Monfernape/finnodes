@@ -25,24 +25,23 @@ import type { PeopleRole } from "@/utils/auth/people-access";
 
 const isNavItemActive = (pathname: string, href: string) =>
   href === "/"
-    ? pathname === "/" || pathname === "/expenses"
+    ? pathname === "/" || pathname === "/expenses" || pathname === "/reports"
     : pathname === href || pathname.startsWith(`${href}/`);
 
 type SidebarProps = {
   onNavigate?: () => void;
   role?: PeopleRole | null;
-  canAccessSales?: boolean;
 };
 
-export const Sidebar = ({ onNavigate, role, canAccessSales }: SidebarProps) => {
+export const Sidebar = ({ onNavigate, role }: SidebarProps) => {
   const pathname = usePathname();
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
   const [signingOut, setSigningOut] = useState(false);
   const { isMobile, setOpenMobile } = useSidebar();
   const navigationItems = useMemo(
-    () => getNavigationItems(role, canAccessSales),
-    [role, canAccessSales]
+    () => getNavigationItems(role),
+    [role]
   );
 
   useRoutePrefetch(["/", ...navigationItems.map((item) => item.href)]);

@@ -2,13 +2,12 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { PhoneCallIcon, PlusIcon, XIcon } from "lucide-react";
+import { PlusIcon, XIcon } from "lucide-react";
 
 import { JobTitle } from "@/entities";
 import { createClient } from "@/utils/supabase/client";
 import { DatabaseTable } from "@/utils/supabase/db";
 import { useToast } from "@/components/ui/use-toast";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -34,16 +33,13 @@ type Props = {
   titles: JobTitle[];
   /** Everything on the catalogue, for the picker. */
   catalog: JobTitle[];
-  /** Stamped on the assignment, since a sales title is an access grant. */
   authorEmail: string;
 };
 
 const NEW_TITLE = "__new__";
 
 /**
- * An employee's titles. `seats.designation` stays the one printed on payslips
- * and letters; these are the rest of what they do, and one of them is what
- * opens the sales module.
+ * An employee's titles. `seats.designation` stays the one printed on payslips and letters.
  */
 export const EmployeeTitles = ({
   seatId,
@@ -59,7 +55,6 @@ export const EmployeeTitles = ({
   const [selected, setSelected] = React.useState("");
   const [showNewTitle, setShowNewTitle] = React.useState(false);
   const [newTitleName, setNewTitleName] = React.useState("");
-  const [newTitleIsSales, setNewTitleIsSales] = React.useState(false);
 
   const held = new Set(titles.map((title) => title.id));
   const available = catalog.filter((title) => !held.has(title.id));
@@ -122,7 +117,6 @@ export const EmployeeTitles = ({
       .from(DatabaseTable.JobTitles)
       .insert({
         name,
-        grants_sales_access: newTitleIsSales,
         created_by_email: authorEmail,
       })
       .select("id")
@@ -140,7 +134,6 @@ export const EmployeeTitles = ({
 
     setShowNewTitle(false);
     setNewTitleName("");
-    setNewTitleIsSales(false);
     // Straight onto this employee: creating a title from their page only ever
     // means giving it to them.
     await assign(data.id);
@@ -160,12 +153,6 @@ export const EmployeeTitles = ({
     <div className="rounded-lg border border-gray-200 bg-white/80 p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs font-medium text-gray-500">Titles</p>
-        {titles.some((title) => title.grants_sales_access) && (
-          <Badge variant="secondary" className="gap-1">
-            <PhoneCallIcon className="h-3 w-3" />
-            Can open Sales
-          </Badge>
-        )}
       </div>
 
       <div className="mt-2 flex flex-wrap gap-2">
@@ -180,12 +167,6 @@ export const EmployeeTitles = ({
             className="inline-flex min-h-11 max-w-full items-center gap-1 rounded-full border border-gray-200 bg-white pl-3 pr-1 text-sm"
           >
             <span className="truncate">{title.name}</span>
-            {title.grants_sales_access && (
-              <PhoneCallIcon
-                className="h-3 w-3 shrink-0 text-gray-500"
-                aria-label="Opens the sales module"
-              />
-            )}
             <button
               type="button"
               onClick={() => remove(title.id)}
@@ -208,7 +189,6 @@ export const EmployeeTitles = ({
             {available.map((title) => (
               <SelectItem key={title.id} value={title.id.toString()}>
                 {title.name}
-                {title.grants_sales_access ? " · opens Sales" : ""}
               </SelectItem>
             ))}
             <SelectItem value={NEW_TITLE}>+ New title…</SelectItem>
@@ -235,27 +215,6 @@ export const EmployeeTitles = ({
                 className="h-11"
                 placeholder="Business Developer"
               />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="new-title-access">Access</Label>
-              <Select
-                value={newTitleIsSales ? "sales" : "regular"}
-                onValueChange={(value) => setNewTitleIsSales(value === "sales")}
-              >
-                <SelectTrigger id="new-title-access" className="h-11">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="regular">Regular title</SelectItem>
-                  <SelectItem value="sales">
-                    Sales role — opens the Sales module
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-              <p className="text-xs text-gray-500">
-                Anyone holding a sales title can see and edit leads.
-              </p>
             </div>
           </div>
 

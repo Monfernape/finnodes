@@ -1,6 +1,8 @@
+import { loadExpenses } from "@/utils/supabase/expenses";
+import { ExpenseTabs } from "./components/ExpenseTabs";
 import React from "react";
 
-import { Expense, ExpenseType, Manager, ManagerStatus, Seat } from "@/entities";
+import { ExpenseType, Manager, ManagerStatus, Seat } from "@/entities";
 import { getDateRangeBounds } from "@/lib/date";
 import { DatabaseTable } from "@/utils/supabase/db";
 import { createClient } from "@/utils/supabase/server";
@@ -28,14 +30,8 @@ export const ExpensesPageContent = async ({
     to: resolvedSearchParams?.to,
   });
 
-  const [{ data }, { data: _managers }, { data: _seats }] = await Promise.all([
-    supabaseClient
-      .from(DatabaseTable.Expenses)
-      .select()
-      .order("created_at", { ascending: false })
-      .gte("created_at", startDate)
-      .lt("created_at", endDate)
-      .returns<Expense[]>(),
+  const [allExpenses, { data: _managers }, { data: _seats }] = await Promise.all([
+    loadExpenses(supabaseClient, startDate, endDate),
     supabaseClient
       .from(DatabaseTable.Managers)
       .select()
@@ -47,7 +43,7 @@ export const ExpensesPageContent = async ({
       .returns<Seat[]>(),
   ]);
 
-  let expenses = data || [];
+  let expenses = allExpenses;
   const managers = _managers || [];
   const seats = _seats || [];
   let selectedManager: Manager | undefined;
@@ -86,6 +82,7 @@ export const ExpensesPageContent = async ({
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
+      <ExpenseTabs dates={resolvedSearchParams} />
       <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:flex sm:items-center">
         <ExpenseManagerFilter managers={managers} />
         <DateRangeFilter className="w-full sm:w-auto" />

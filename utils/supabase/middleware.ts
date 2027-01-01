@@ -156,7 +156,6 @@ export const updateSession = async (request: NextRequest) => {
             email: normalizedEmail,
             seatId: null,
             // Managers reach everything, which is what the cookie caches.
-            canAccessSales: true,
           }
         : await resolvePeopleAccess(supabase, user);
 
@@ -190,7 +189,7 @@ export const updateSession = async (request: NextRequest) => {
 
       if (
         access.role === PeopleRole.Employee &&
-        !isEmployeeAllowedPath(request.nextUrl.pathname, access.canAccessSales)
+        !isEmployeeAllowedPath(request.nextUrl.pathname)
       ) {
         const redirectUrl = request.nextUrl.clone();
         redirectUrl.pathname = "/me/one-on-ones";

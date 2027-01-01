@@ -8,7 +8,7 @@ type DateRangeBoundsInput = {
   referenceDate?: Date;
 };
 
-const getDatePartsInAppTimeZone = (date: Date) => {
+export const getDatePartsInAppTimeZone = (date: Date) => {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: APP_TIME_ZONE,
     year: "numeric",
