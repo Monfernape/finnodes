@@ -2,7 +2,7 @@ import { loadExpenses } from "@/utils/supabase/expenses";
 import { ExpenseTabs } from "./components/ExpenseTabs";
 import React from "react";
 
-import { ExpenseType, Manager, ManagerStatus, Seat } from "@/entities";
+import { ExpenseType, Manager, ManagerStatus } from "@/entities";
 import { getDateRangeBounds } from "@/lib/date";
 import { DatabaseTable } from "@/utils/supabase/db";
 import { createClient } from "@/utils/supabase/server";
@@ -30,32 +30,34 @@ export const ExpensesPageContent = async ({
     to: resolvedSearchParams?.to,
   });
 
-  const [allExpenses, { data: _managers }, { data: _seats }] = await Promise.all([
+  const managerFilter = resolvedSearchParams.manager;
+  const [allExpenses, { data: _managers }, seatCount] = await Promise.all([
     loadExpenses(supabaseClient, startDate, endDate),
     supabaseClient
       .from(DatabaseTable.Managers)
       .select()
       .neq("status", ManagerStatus.Inactive)
       .returns<Manager[]>(),
-    supabaseClient
-      .from(DatabaseTable.Seats)
-      .select()
-      .returns<Seat[]>(),
+    managerFilter
+      ? supabaseClient
+          .from(DatabaseTable.Seats)
+          .select("id", { count: "exact", head: true })
+          .then(({ count }) => count ?? 0)
+      : 0,
   ]);
 
   let expenses = allExpenses;
   const managers = _managers || [];
-  const seats = _seats || [];
   let selectedManager: Manager | undefined;
 
-  if (resolvedSearchParams?.manager) {
+  if (managerFilter) {
     selectedManager = managers.find(
-      (manager) => manager.id.toString() === resolvedSearchParams.manager
+      (manager) => manager.id.toString() === managerFilter
     );
 
     if (selectedManager) {
       const managerId = selectedManager.id;
-      const managerSeatShare = seats.length ? selectedManager.seats.length / seats.length : 0;
+      const managerSeatShare = seatCount ? selectedManager.seats.length / seatCount : 0;
 
       const perUnitExpenses = expenses.filter(
         (expense) =>

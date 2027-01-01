@@ -20,8 +20,6 @@ import { useRoutePrefetch } from "@/hooks/useRoutePrefetch";
 
 import {
   MOBILE_MORE_NAV,
-  MOBILE_PRIMARY_NAV,
-  NAVIGATION_ITEMS,
   SIGN_OUT_NAV,
   getMobilePrimaryNavItems,
   getNavigationItems,
@@ -54,7 +52,8 @@ export function MobileBottomNav({
     [role]
   );
 
-  useRoutePrefetch(navigationItems.map((item) => item.href));
+  const primaryRoutes = useMemo(() => primaryItems.map((item) => item.href), [primaryItems]);
+  useRoutePrefetch(primaryRoutes);
 
   const isMoreActive = navigationItems.some(
     (item) =>
@@ -126,7 +125,7 @@ export function MobileBottomNav({
                   <DialogClose asChild key={item.href}>
                     <Link
                       href={item.href}
-                      prefetch
+                      prefetch={null}
                       className={cn(
                         "flex items-center gap-3 rounded-2xl px-4 py-4 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50 hover:text-gray-950",
                         isActive && "bg-gray-100 text-gray-950"
